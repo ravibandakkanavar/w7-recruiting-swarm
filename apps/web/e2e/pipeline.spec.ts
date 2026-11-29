@@ -119,3 +119,20 @@ test("bad uploads fail clearly", async ({ page }) => {
   expect((await up(Buffer.from("%PDF-1.4 broken " + Date.now()))).status()).toBe(200);
   await expect(page.getByText("Could not open PDF")).toBeVisible({ timeout: 60_000 });
 });
+
+test("deleting a candidate removes the file and is blocked while an interview is booked", async ({ page }) => {
+  page.on("dialog", (d) => d.accept());
+  await page.goto("/jobs"); await page.getByRole("link", { name: new RegExp(`${JOB}(?! b)`) }).last().click(); await page.waitForURL(/pipeline/);
+  const pipeline = page.url();
+  await page.getByTestId("card").filter({ hasText: "Amara Okafor" }).getByRole("link", { name: "Amara Okafor" }).click(); await page.waitForURL(/candidates\//);
+  await page.getByRole("button", { name: "Delete candidate" }).click();
+  await expect(page.getByText("Cancel the upcoming interview first")).toBeVisible();
+  await page.goto(pipeline);
+  await page.getByTestId("card").filter({ hasText: "Mateo Alvarez" }).getByRole("link", { name: "Mateo Alvarez" }).click(); await page.waitForURL(/candidates\//);
+  const id = page.url().split("/").pop();
+  expect((await page.request.get(`/api/resume/${id}`)).status()).toBe(200);
+  const store = path.join(root, ".local/storage", `e2e_${JOB.split(" ").pop()}`), before = readdirSync(store).length;
+  await page.getByRole("button", { name: "Delete candidate" }).click(); await page.waitForURL(/\/jobs$/);
+  expect(readdirSync(store).length).toBe(before - 1);
+  expect((await page.goto(`/candidates/${id}`))!.status()).toBe(404);
+});

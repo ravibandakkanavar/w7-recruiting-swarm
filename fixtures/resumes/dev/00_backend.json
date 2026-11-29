@@ -1,0 +1,28 @@
+{
+ "name": "Amara Okafor",
+ "email": "amara.okafor0@example.com",
+ "phone": "+1 (512) 555-0100",
+ "location": "Austin, TX",
+ "skills": [
+  "FastAPI",
+  "Kafka",
+  "Kubernetes",
+  "PostgreSQL",
+  "Python",
+  "Redis"
+ ],
+ "years_exp": 7.8,
+ "as_of": "2026-10",
+ "titles": [
+  "Backend Engineer",
+  "Platform Engineer",
+  "Senior Software Engineer"
+ ],
+ "companies": [
+  "Northwind Labs",
+  "Brightloom",
+  "Brightloom"
+ ],
+ "degree": "MSc Data Analytics",
+ "university": "Northfield University"
+}

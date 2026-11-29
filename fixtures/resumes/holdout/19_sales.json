@@ -1,0 +1,28 @@
+{
+ "name": "Nadia Kowalska",
+ "email": "nadia.kowalska19@example.com",
+ "phone": "+1 (512) 555-0119",
+ "location": "Bengaluru, India",
+ "skills": [
+  "CRM",
+  "Excel",
+  "Forecasting",
+  "HubSpot",
+  "Negotiation",
+  "Presentation"
+ ],
+ "years_exp": 6.7,
+ "as_of": "2026-10",
+ "titles": [
+  "Customer Success Manager",
+  "Account Executive",
+  "Customer Success Manager"
+ ],
+ "companies": [
+  "Fernway Systems",
+  "Pixelforge",
+  "Northwind Labs"
+ ],
+ "degree": "Bachelor of Engineering",
+ "university": "Calder State University"
+}

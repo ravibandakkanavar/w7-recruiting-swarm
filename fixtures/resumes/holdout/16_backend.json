@@ -1,0 +1,29 @@
+{
+ "name": "Samuel Osei",
+ "email": "samuel.osei16@example.com",
+ "phone": "+1 (512) 555-0116",
+ "location": "Dublin, Ireland",
+ "skills": [
+  "AWS",
+  "Go",
+  "Kafka",
+  "Kubernetes",
+  "PostgreSQL",
+  "Python",
+  "Redis"
+ ],
+ "years_exp": 7.5,
+ "as_of": "2026-10",
+ "titles": [
+  "Platform Engineer",
+  "Backend Engineer",
+  "Platform Engineer"
+ ],
+ "companies": [
+  "Harbor Health",
+  "Tidewater Logistics",
+  "Northwind Labs"
+ ],
+ "degree": "BSc Computer Science",
+ "university": "Eastvale College"
+}

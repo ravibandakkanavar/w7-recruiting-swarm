@@ -1,0 +1,27 @@
+{
+ "name": "Hannah Weiss",
+ "email": "hannah.weiss4@example.com",
+ "phone": "+1 (512) 555-0104",
+ "location": "Bengaluru, India",
+ "skills": [
+  "AWS",
+  "FastAPI",
+  "Go",
+  "Python",
+  "Redis"
+ ],
+ "years_exp": 6.3,
+ "as_of": "2026-10",
+ "titles": [
+  "Backend Engineer",
+  "Senior Software Engineer",
+  "Senior Software Engineer"
+ ],
+ "companies": [
+  "Fernway Systems",
+  "Tidewater Logistics",
+  "Tidewater Logistics"
+ ],
+ "degree": "Bachelor of Engineering",
+ "university": "Calder State University"
+}

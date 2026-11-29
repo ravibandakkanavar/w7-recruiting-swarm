@@ -1,0 +1,26 @@
+{
+ "name": "Oscar Lindqvist",
+ "email": "oscar.lindqvist11@example.com",
+ "phone": "+1 (512) 555-0111",
+ "location": "Bengaluru, India",
+ "skills": [
+  "Account Management",
+  "CRM",
+  "Forecasting",
+  "HubSpot",
+  "Presentation",
+  "Salesforce"
+ ],
+ "years_exp": 6.3,
+ "as_of": "2026-10",
+ "titles": [
+  "Account Executive",
+  "Account Executive"
+ ],
+ "companies": [
+  "Fernway Systems",
+  "Fernway Systems"
+ ],
+ "degree": "MSc Data Analytics",
+ "university": "Eastvale College"
+}

@@ -1,0 +1,25 @@
+{
+ "name": "Yuki Tanabe",
+ "email": "yuki.tanabe14@example.com",
+ "phone": "+49 30 5550 1014",
+ "location": "Toronto, Canada",
+ "skills": [
+  "Airflow",
+  "Apache Spark",
+  "NLP",
+  "PyTorch",
+  "Python",
+  "SQL",
+  "scikit-learn"
+ ],
+ "years_exp": 2.1,
+ "as_of": "2026-10",
+ "titles": [
+  "Data Scientist"
+ ],
+ "companies": [
+  "Brightloom"
+ ],
+ "degree": "BSc Computer Science",
+ "university": "Calder State University"
+}

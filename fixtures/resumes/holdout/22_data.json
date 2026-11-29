@@ -1,0 +1,24 @@
+{
+ "name": "Tomas Novak",
+ "email": "tomas.novak22@example.com",
+ "phone": "+1 (512) 555-0122",
+ "location": "Austin, TX",
+ "skills": [
+  "Airflow",
+  "Pandas",
+  "PyTorch",
+  "Snowflake",
+  "dbt",
+  "scikit-learn"
+ ],
+ "years_exp": 1.8,
+ "as_of": "2026-10",
+ "titles": [
+  "Data Scientist"
+ ],
+ "companies": [
+  "Pixelforge"
+ ],
+ "degree": "BA Economics",
+ "university": "Calder State University"
+}

@@ -1,0 +1,29 @@
+{
+ "name": "Liam Petersen",
+ "email": "liam.petersen1@example.com",
+ "phone": "+49 30 5550 1001",
+ "location": "Austin, TX",
+ "skills": [
+  "CSS",
+  "Figma",
+  "Next.js",
+  "Node.js",
+  "Playwright",
+  "React",
+  "Tailwind CSS"
+ ],
+ "years_exp": 6.3,
+ "as_of": "2026-10",
+ "titles": [
+  "Senior Frontend Developer",
+  "Senior Frontend Developer",
+  "Senior Frontend Developer"
+ ],
+ "companies": [
+  "Northwind Labs",
+  "Quantico Retail",
+  "Pixelforge"
+ ],
+ "degree": "Bachelor of Engineering",
+ "university": "Northfield University"
+}

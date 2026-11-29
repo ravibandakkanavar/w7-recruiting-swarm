@@ -1,0 +1,25 @@
+{
+ "name": "Noah Abernathy",
+ "email": "noah.abernathy13@example.com",
+ "phone": "+1 (512) 555-0113",
+ "location": "Bengaluru, India",
+ "skills": [
+  "CSS",
+  "Figma",
+  "Node.js",
+  "Playwright",
+  "React",
+  "Tailwind CSS",
+  "TypeScript"
+ ],
+ "years_exp": 1.3,
+ "as_of": "2026-10",
+ "titles": [
+  "UI Engineer"
+ ],
+ "companies": [
+  "Fernway Systems"
+ ],
+ "degree": "BSc Computer Science",
+ "university": "Harlow Institute of Technology"
+}

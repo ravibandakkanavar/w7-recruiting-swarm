@@ -1,0 +1,27 @@
+{
+ "name": "Devon Clarke",
+ "email": "devon.clarke9@example.com",
+ "phone": "+91 98450 55109",
+ "location": "Berlin, Germany",
+ "skills": [
+  "JavaScript",
+  "Next.js",
+  "Node.js",
+  "Playwright",
+  "Tailwind CSS"
+ ],
+ "years_exp": 8.2,
+ "as_of": "2026-10",
+ "titles": [
+  "UI Engineer",
+  "Senior Frontend Developer",
+  "Frontend Engineer"
+ ],
+ "companies": [
+  "Harbor Health",
+  "Tidewater Logistics",
+  "Fernway Systems"
+ ],
+ "degree": "BA Economics",
+ "university": "Harlow Institute of Technology"
+}

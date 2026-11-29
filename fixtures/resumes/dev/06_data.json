@@ -1,0 +1,28 @@
+{
+ "name": "Zoe Marchetti",
+ "email": "zoe.marchetti6@example.com",
+ "phone": "+91 98450 55106",
+ "location": "Dublin, Ireland",
+ "skills": [
+  "Airflow",
+  "Pandas",
+  "PyTorch",
+  "Snowflake",
+  "dbt",
+  "scikit-learn"
+ ],
+ "years_exp": 6.8,
+ "as_of": "2026-10",
+ "titles": [
+  "Data Scientist",
+  "Data Engineer",
+  "Machine Learning Engineer"
+ ],
+ "companies": [
+  "Tidewater Logistics",
+  "Northwind Labs",
+  "Harbor Health"
+ ],
+ "degree": "BA Economics",
+ "university": "Harlow Institute of Technology"
+}

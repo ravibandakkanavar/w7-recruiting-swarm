@@ -1,0 +1,25 @@
+{
+ "name": "Rohan Deshpande",
+ "email": "rohan.deshpande18@example.com",
+ "phone": "+49 30 5550 1018",
+ "location": "Bengaluru, India",
+ "skills": [
+  "Apache Spark",
+  "NLP",
+  "Python",
+  "Snowflake",
+  "scikit-learn"
+ ],
+ "years_exp": 3.0,
+ "as_of": "2026-10",
+ "titles": [
+  "Data Scientist",
+  "Data Scientist"
+ ],
+ "companies": [
+  "Northwind Labs",
+  "Fernway Systems"
+ ],
+ "degree": "Bachelor of Engineering",
+ "university": "Harlow Institute of Technology"
+}

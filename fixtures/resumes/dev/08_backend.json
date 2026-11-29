@@ -1,0 +1,24 @@
+{
+ "name": "Ingrid Solberg",
+ "email": "ingrid.solberg8@example.com",
+ "phone": "+1 (512) 555-0108",
+ "location": "Dublin, Ireland",
+ "skills": [
+  "FastAPI",
+  "Go",
+  "Kafka",
+  "Kubernetes",
+  "Redis",
+  "Terraform"
+ ],
+ "years_exp": 1.5,
+ "as_of": "2026-10",
+ "titles": [
+  "Senior Software Engineer"
+ ],
+ "companies": [
+  "Northwind Labs"
+ ],
+ "degree": "Bachelor of Engineering",
+ "university": "Northfield University"
+}

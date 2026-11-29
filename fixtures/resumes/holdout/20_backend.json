@@ -1,0 +1,25 @@
+{
+ "name": "Victor Almeida",
+ "email": "victor.almeida20@example.com",
+ "phone": "+49 30 5550 1020",
+ "location": "Dublin, Ireland",
+ "skills": [
+  "AWS",
+  "Docker",
+  "Kafka",
+  "Python",
+  "Redis"
+ ],
+ "years_exp": 3.7,
+ "as_of": "2026-10",
+ "titles": [
+  "Platform Engineer",
+  "Senior Software Engineer"
+ ],
+ "companies": [
+  "Quantico Retail",
+  "Oakline Bank"
+ ],
+ "degree": "Bachelor of Engineering",
+ "university": "University of Westmarch"
+}

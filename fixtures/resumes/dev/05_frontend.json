@@ -1,0 +1,25 @@
+{
+ "name": "Kenji Nakamura",
+ "email": "kenji.nakamura5@example.com",
+ "phone": "+1 (512) 555-0105",
+ "location": "Austin, TX",
+ "skills": [
+  "CSS",
+  "Figma",
+  "GraphQL",
+  "Playwright",
+  "React",
+  "Tailwind CSS",
+  "TypeScript"
+ ],
+ "years_exp": 3.3,
+ "as_of": "2026-10",
+ "titles": [
+  "Senior Frontend Developer"
+ ],
+ "companies": [
+  "Harbor Health"
+ ],
+ "degree": "BA Economics",
+ "university": "Eastvale College"
+}

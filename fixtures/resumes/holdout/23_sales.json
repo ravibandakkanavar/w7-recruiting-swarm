@@ -1,0 +1,25 @@
+{
+ "name": "Leila Farahani",
+ "email": "leila.farahani23@example.com",
+ "phone": "+49 30 5550 1023",
+ "location": "Dublin, Ireland",
+ "skills": [
+  "Account Management",
+  "CRM",
+  "Excel",
+  "Forecasting",
+  "Negotiation",
+  "Presentation",
+  "Salesforce"
+ ],
+ "years_exp": 2.6,
+ "as_of": "2026-10",
+ "titles": [
+  "Account Executive"
+ ],
+ "companies": [
+  "Brightloom"
+ ],
+ "degree": "BSc Computer Science",
+ "university": "Harlow Institute of Technology"
+}

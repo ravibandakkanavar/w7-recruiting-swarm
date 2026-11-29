@@ -1,0 +1,23 @@
+{
+ "name": "Clara Beaumont",
+ "email": "clara.beaumont17@example.com",
+ "phone": "+49 30 5550 1017",
+ "location": "Austin, TX",
+ "skills": [
+  "Figma",
+  "Next.js",
+  "Playwright",
+  "Tailwind CSS",
+  "TypeScript"
+ ],
+ "years_exp": 2.4,
+ "as_of": "2026-10",
+ "titles": [
+  "Senior Frontend Developer"
+ ],
+ "companies": [
+  "Northwind Labs"
+ ],
+ "degree": "BA Economics",
+ "university": "Harlow Institute of Technology"
+}

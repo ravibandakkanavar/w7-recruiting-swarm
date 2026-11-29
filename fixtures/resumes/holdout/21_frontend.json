@@ -1,0 +1,23 @@
+{
+ "name": "Aisling Byrne",
+ "email": "aisling.byrne21@example.com",
+ "phone": "+1 (512) 555-0121",
+ "location": "Austin, TX",
+ "skills": [
+  "CSS",
+  "Next.js",
+  "Playwright",
+  "Tailwind CSS",
+  "TypeScript"
+ ],
+ "years_exp": 1.6,
+ "as_of": "2026-10",
+ "titles": [
+  "Senior Frontend Developer"
+ ],
+ "companies": [
+  "Northwind Labs"
+ ],
+ "degree": "Bachelor of Engineering",
+ "university": "Harlow Institute of Technology"
+}

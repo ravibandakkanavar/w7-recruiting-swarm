@@ -1,0 +1,25 @@
+{
+ "name": "Mateo Alvarez",
+ "email": "mateo.alvarez3@example.com",
+ "phone": "+1 (512) 555-0103",
+ "location": "Toronto, Canada",
+ "skills": [
+  "Excel",
+  "HubSpot",
+  "Negotiation",
+  "Presentation",
+  "Salesforce"
+ ],
+ "years_exp": 5.6,
+ "as_of": "2026-10",
+ "titles": [
+  "Sales Manager",
+  "Customer Success Manager"
+ ],
+ "companies": [
+  "Oakline Bank",
+  "Brightloom"
+ ],
+ "degree": "BA Economics",
+ "university": "Eastvale College"
+}

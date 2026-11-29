@@ -1,0 +1,25 @@
+{
+ "name": "Fatima Zahra",
+ "email": "fatima.zahra12@example.com",
+ "phone": "+49 30 5550 1012",
+ "location": "Dublin, Ireland",
+ "skills": [
+  "Docker",
+  "FastAPI",
+  "Go",
+  "Kafka",
+  "PostgreSQL"
+ ],
+ "years_exp": 4.6,
+ "as_of": "2026-10",
+ "titles": [
+  "Platform Engineer",
+  "Backend Engineer"
+ ],
+ "companies": [
+  "Quantico Retail",
+  "Fernway Systems"
+ ],
+ "degree": "BSc Computer Science",
+ "university": "Northfield University"
+}

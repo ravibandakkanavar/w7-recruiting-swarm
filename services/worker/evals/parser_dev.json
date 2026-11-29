@@ -1,0 +1,119 @@
+{
+ "gliner_only": {
+  "name": {
+   "accuracy": 1.0
+  },
+  "email": {
+   "accuracy": 0.083
+  },
+  "phone": {
+   "accuracy": 1.0
+  },
+  "location": {
+   "accuracy": 0.333
+  },
+  "years_exp": {
+   "accuracy": 1.0
+  },
+  "degree": {
+   "accuracy": 1.0
+  },
+  "university": {
+   "accuracy": 1.0
+  },
+  "skills": {
+   "precision": 0.942,
+   "recall": 0.915,
+   "f1": 0.929
+  },
+  "titles": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "companies": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "mean_field_score": 0.835
+ },
+ "rules_only": {
+  "name": {
+   "accuracy": 1.0
+  },
+  "email": {
+   "accuracy": 1.0
+  },
+  "phone": {
+   "accuracy": 1.0
+  },
+  "location": {
+   "accuracy": 1.0
+  },
+  "years_exp": {
+   "accuracy": 1.0
+  },
+  "degree": {
+   "accuracy": 0.0
+  },
+  "university": {
+   "accuracy": 0.0
+  },
+  "skills": {
+   "precision": 0.973,
+   "recall": 1.0,
+   "f1": 0.986
+  },
+  "titles": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "companies": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "mean_field_score": 0.599
+ },
+ "gliner+rules": {
+  "name": {
+   "accuracy": 1.0
+  },
+  "email": {
+   "accuracy": 1.0
+  },
+  "phone": {
+   "accuracy": 1.0
+  },
+  "location": {
+   "accuracy": 1.0
+  },
+  "years_exp": {
+   "accuracy": 1.0
+  },
+  "degree": {
+   "accuracy": 1.0
+  },
+  "university": {
+   "accuracy": 1.0
+  },
+  "skills": {
+   "precision": 0.973,
+   "recall": 1.0,
+   "f1": 0.986
+  },
+  "titles": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "companies": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "mean_field_score": 0.999
+ }
+}

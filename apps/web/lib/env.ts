@@ -1,5 +1,5 @@
 /** Fakes stand in for external services in local development. They must be requested explicitly and never run on Vercel. */
-export const fakesAllowed = () => process.env.ALLOW_FAKES === "1" && !process.env.VERCEL;
+export const fakesAllowed = () => process.env.ALLOW_FAKES === "1" && !process.env.VERCEL && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(appUrl());
 export const devAuth = () => process.env.AUTH_MODE === "dev" && fakesAllowed();
 export function need(name: string): string {
   const v = process.env[name];

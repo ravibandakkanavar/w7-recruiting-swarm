@@ -1,0 +1,32 @@
+name: ci
+on: { push: {}, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 20
+    env: { TEST_DATABASE_URL: "postgresql://postgres@localhost:5432/test" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - run: pip install "psycopg[binary]" && DATABASE_URL=$TEST_DATABASE_URL python scripts/migrate.py
+      - { run: npm ci, working-directory: apps/web }
+      - { run: npm run typecheck, working-directory: apps/web }
+      - { run: npm test, working-directory: apps/web }
+      - { run: npm run test:int, working-directory: apps/web }
+      - { run: npm run build, working-directory: apps/web, env: { ALLOW_FAKES: "1", AUTH_MODE: dev } }
+  worker:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: services/worker } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      # rule and scoring tests import no ML models, so skip the multi-GB install
+      - run: uv venv --python 3.12 && uv pip install pytest ruff pdfplumber pytesseract pydantic
+      - run: .venv/bin/ruff check . && .venv/bin/python -m pytest -q

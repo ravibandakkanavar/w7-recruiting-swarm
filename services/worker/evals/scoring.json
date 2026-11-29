@@ -1,0 +1,106 @@
+{
+ "rule": "good: right track and >=half of must-haves; ok: right track, or >=half of must-haves; bad: otherwise",
+ "n_candidates": 24,
+ "jds": {
+  "backend": {
+   "blended": {
+    "ndcg@5": 1.0,
+    "spearman": 0.667
+   },
+   "cosine_only": {
+    "ndcg@5": 1.0,
+    "spearman": 0.755
+   },
+   "scores_by_label": {
+    "bad": [
+     0.39,
+     0.55
+    ],
+    "ok": [
+     0.47,
+     0.47
+    ],
+    "good": [
+     0.71,
+     0.78
+    ]
+   }
+  },
+  "frontend": {
+   "blended": {
+    "ndcg@5": 1.0,
+    "spearman": 0.755
+   },
+   "cosine_only": {
+    "ndcg@5": 0.857,
+    "spearman": 0.741
+   },
+   "scores_by_label": {
+    "bad": [
+     0.38,
+     0.48
+    ],
+    "ok": [
+     0.63,
+     0.63
+    ],
+    "good": [
+     0.69,
+     0.77
+    ]
+   }
+  },
+  "data": {
+   "blended": {
+    "ndcg@5": 1.0,
+    "spearman": 0.755
+   },
+   "cosine_only": {
+    "ndcg@5": 0.887,
+    "spearman": 0.745
+   },
+   "scores_by_label": {
+    "bad": [
+     0.41,
+     0.55
+    ],
+    "ok": [
+     0.64,
+     0.64
+    ],
+    "good": [
+     0.7,
+     0.83
+    ]
+   }
+  },
+  "sales": {
+   "blended": {
+    "ndcg@5": 1.0,
+    "spearman": 0.751
+   },
+   "cosine_only": {
+    "ndcg@5": 1.0,
+    "spearman": 0.751
+   },
+   "scores_by_label": {
+    "bad": [
+     0.38,
+     0.44
+    ],
+    "good": [
+     0.64,
+     0.9
+    ]
+   }
+  }
+ },
+ "blended": {
+  "ndcg@5": 1.0,
+  "spearman": 0.732
+ },
+ "cosine_only": {
+  "ndcg@5": 0.936,
+  "spearman": 0.748
+ }
+}

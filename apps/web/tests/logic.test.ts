@@ -72,5 +72,6 @@ describe("crypto", () => {
 it("fakes are refused on Vercel", () => {
   process.env.ALLOW_FAKES = "1"; expect(fakesAllowed()).toBe(true);
   process.env.VERCEL = "1"; expect(fakesAllowed()).toBe(false); expect(() => useFake("NOPE_KEY")).toThrow(/NOPE_KEY/); delete process.env.VERCEL;
+  process.env.APP_URL = "https://app.example.com"; expect(fakesAllowed()).toBe(false); delete process.env.APP_URL;
 });
 it("email html escapes content", () => expect(toHtml("<b>&")).toContain("&lt;b&gt;&amp;"));

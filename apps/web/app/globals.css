@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --color-ink: #1c2430; --color-muted: #5c6675; --color-line: #dde1e6; --color-paper: #f4f5f3; --color-card: #ffffff;
+  --color-brand: #0f5c4d; --color-brand-soft: #e2efeb; --color-warn: #8a4b00; --color-warn-soft: #fdf0db; --color-bad: #a3222a; --color-bad-soft: #fbe6e6;
+}
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+button:not(:disabled) { cursor: pointer; }

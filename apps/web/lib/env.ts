@@ -12,13 +12,19 @@ export function useFake(...names: string[]): boolean {
   if (fakesAllowed()) return true;
   throw new Error(`Not configured: ${names.filter((n) => !process.env[n]).join(", ")}`);
 }
+/** manual: no email provider, so the recruiter copies the approved email and sends it themselves. */
+export function emailMode(): "brevo" | "fake" | "manual" {
+  if (process.env.EMAIL_MODE === "manual") return "manual";
+  if (process.env.BREVO_API_KEY && process.env.BREVO_SENDER_EMAIL) return "brevo";
+  return fakesAllowed() ? "fake" : "manual";
+}
 export function activeFakes(): string[] {
   if (!fakesAllowed()) return [];
   const out: string[] = [];
   if (devAuth()) out.push("sign-in");
   if (!process.env.SUPABASE_URL) out.push("file storage (local disk)");
   if (llmProvider() === "fake") out.push("AI drafts");
-  if (!process.env.BREVO_API_KEY) out.push("email");
+  if (emailMode() === "fake") out.push("email");
   if (!process.env.GOOGLE_CLIENT_ID) out.push("Google Calendar");
   return out;
 }

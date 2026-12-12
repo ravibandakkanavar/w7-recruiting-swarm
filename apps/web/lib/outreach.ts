@@ -7,7 +7,7 @@ import { draftEmail, reviewDraft, type DraftInput } from "./llm";
 import { LINK, normaliseDraft } from "./draft-check";
 import { newToken, sha256 } from "./crypto";
 import { SendError, sendMail } from "./email";
-import { appUrl } from "./env";
+import { appUrl, emailMode } from "./env";
 import { calendarReady } from "./gcal";
 
 const DRAFTABLE = ["scored", "draft_ready"] as const;
@@ -37,7 +37,7 @@ export async function generateDraft(orgId: string, applicationId: string, actor:
 }
 
 /** Approve and send. The status flip is the lock: two clicks cannot send two emails. */
-export async function approveAndSend(me: Recruiter, outreachId: string): Promise<{ ok: boolean; message: string }> {
+export async function approveAndSend(me: Recruiter, outreachId: string): Promise<{ ok: boolean; message: string; copy?: string }> {
   const ctx = await outreachContext(me.orgId, outreachId);
   if (!ctx) return { ok: false, message: "Not found" };
   const { o, app, cand, job, owner } = ctx;
@@ -60,6 +60,10 @@ export async function approveAndSend(me: Recruiter, outreachId: string): Promise
   });
   if (!claimed) return { ok: false, message: "This draft was already approved or changed." };
 
+  if (emailMode() === "manual") {
+    await markSent(app.id, o.id, null, `recruiter:${me.id}`, "email_handed_over");
+    return { ok: true, message: `Approved. Send this to ${cand.email} yourself.`, copy: `Subject: ${o.subject}\n\n${o.body.replace(LINK, `${appUrl()}/book/${token}`)}` };
+  }
   let msgId: string;
   try {
     msgId = await sendMail({
@@ -80,11 +84,30 @@ export async function approveAndSend(me: Recruiter, outreachId: string): Promise
   await markSent(app.id, o.id, msgId, "email");
   return { ok: true, message: `Sent to ${cand.email} for ${job.title}.` };
 }
-export async function markSent(appId: string, outreachId: string, msgId: string | null, actor: string) {
+export async function markSent(appId: string, outreachId: string, msgId: string | null, actor: string, type = "email_sent") {
   await db().transaction(async (tx) => {
     const r = await tx.update(outreach).set({ status: "sent", providerMsgId: msgId, sentAt: new Date(), lastError: null }).where(and(eq(outreach.id, outreachId), eq(outreach.status, "approved"))).returning({ id: outreach.id });
     if (!r.length) return;
     await tx.update(applications).set({ stage: "contacted", lastError: null, updatedAt: new Date() }).where(and(eq(applications.id, appId), inArray(applications.stage, ["approved"])));
-    await logEvent(tx, appId, actor, "email_sent");
+    await logEvent(tx, appId, actor, type);
   });
+}
+
+/** Only a hash of each booking link is stored, so a lost one is replaced, and the old one stops working. */
+export async function reissueLink(me: Recruiter, outreachId: string): Promise<{ ok: boolean; message: string; copy?: string }> {
+  const ctx = await outreachContext(me.orgId, outreachId);
+  if (!ctx) return { ok: false, message: "Not found" };
+  const token = newToken();
+  const done = await db().transaction(async (tx) => {
+    const [a] = await tx.select().from(applications).where(eq(applications.id, ctx.app.id)).for("update");
+    if (a.stage !== "contacted") return false;
+    // same row lock a booking takes, so a link being used right now is not replaced
+    const old = await tx.update(interviews).set({ status: "cancelled" }).where(and(eq(interviews.applicationId, a.id), eq(interviews.status, "proposed"))).returning({ id: interviews.id });
+    const booked = await tx.select({ id: interviews.id }).from(interviews).where(and(eq(interviews.applicationId, a.id), eq(interviews.status, "booked")));
+    if (booked.length && !old.length) return false;
+    await tx.insert(interviews).values({ applicationId: a.id, recruiterId: ctx.owner.id, bookingTokenHash: sha256(token), tokenExpiresAt: new Date(Date.now() + 14 * 86400_000) });
+    await logEvent(tx, a.id, `recruiter:${me.id}`, "booking_link_replaced");
+    return true;
+  });
+  return done ? { ok: true, message: "New link. The previous one no longer works.", copy: `${appUrl()}/book/${token}` } : { ok: false, message: "A new link can only be made while waiting for a booking." };
 }

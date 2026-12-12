@@ -7,7 +7,7 @@ import { eq } from "drizzle-orm";
 import { sha256, newToken } from "@/lib/crypto";
 import { db } from "@/lib/db";
 import * as t from "@/lib/schema";
-import { approveAndSend } from "@/lib/outreach";
+import { approveAndSend, reissueLink } from "@/lib/outreach";
 import { book, findBooking, slotsFor } from "@/lib/booking";
 import { tick } from "@/lib/tick";
 import { POST as brevo } from "@/app/api/webhooks/brevo/route";
@@ -67,6 +67,21 @@ it("an unknown outcome is never re-sent automatically", async () => {
   await approveAndSend(r, o.id); expect((await approveAndSend(r, o.id)).ok).toBe(false);
   expect(f).toHaveBeenCalledTimes(1); expect((await mail(o.id)).status).toBe("approved"); expect(await stageOf(a.id)).toBe("approved");
 });
+it("without an email provider, approval hands over the email once, with a working link", async () => {
+  process.env.EMAIL_MODE = "manual";
+  try {
+    const { a, o } = await draft(), f = vi.fn(); vi.stubGlobal("fetch", f);
+    const tok = (s: string) => s.match(/\/book\/([\w-]{43})/)![1];
+    const x = await approveAndSend(r, o.id), first = tok(x.copy!);
+    expect(f).not.toHaveBeenCalled(); expect(await stageOf(a.id)).toBe("contacted");
+    expect((await approveAndSend(r, o.id)).copy).toBeUndefined();
+    const second = tok((await reissueLink(r, o.id)).copy!);
+    expect((await reissueLink({ ...r, orgId: "x" }, o.id)).ok).toBe(false);
+    const slot = (await slotsFor((await findBooking(second))!))[0].toISOString();
+    expect((await book(first, slot, "UTC")).ok).toBe(false); expect((await book(second, slot, "UTC")).ok).toBe(true);
+    expect((await reissueLink(r, o.id)).ok).toBe(false);
+  } finally { delete process.env.EMAIL_MODE; }
+});
 it("another org cannot send", async () => {
   const { o } = await draft();
   expect((await approveAndSend({ ...r, orgId: "x" }, o.id)).message).toBe("Not found");
@@ -98,7 +113,7 @@ it("sends each reminder once, only when on", async () => {
   await db().update(t.interviews).set(soon(20)).where(eq(t.interviews.id, x.iv.id));
   await db().update(t.interviews).set({ ...soon(20), remindersOn: false }).where(eq(t.interviews.id, y.iv.id));
   await Promise.all([tick(), tick()]); await tick();
-  const log = async (id: string) => (await db().select().from(t.eventsLog).where(eq(t.eventsLog.applicationId, id))).map((e) => e.type);
+  const log = async (id: string) => (await db().select().from(t.eventsLog).where(eq(t.eventsLog.applicationId, id)).orderBy(t.eventsLog.id)).map((e) => e.type);
   expect(await log(x.a.id)).toEqual(["reminder_24h_sent"]); expect(await log(y.a.id)).toEqual([]);
   await db().update(t.interviews).set(soon(0.5)).where(eq(t.interviews.id, x.iv.id)); await tick(); await tick();
   expect(await log(x.a.id)).toEqual(["reminder_24h_sent", "reminder_1h_sent"]);
@@ -129,5 +144,5 @@ it("webhook: needs the secret, ignores duplicates, tracks opens and bounces", as
   await send("opened"); const at = (await mail(o.id)).openedAt; expect(at).not.toBeNull();
   await send("opened"); await send("unique_opened"); expect((await mail(o.id)).openedAt).toEqual(at);
   await send("hard_bounce"); expect((await mail(o.id)).lastError).toMatch(/hard bounce/);
-  expect((await db().select().from(t.eventsLog).where(eq(t.eventsLog.applicationId, a.id))).map((e) => e.type)).toEqual(["email_opened", "hard_bounce"]);
+  expect((await db().select().from(t.eventsLog).where(eq(t.eventsLog.applicationId, a.id)).orderBy(t.eventsLog.id)).map((e) => e.type)).toEqual(["email_opened", "hard_bounce"]);
 });

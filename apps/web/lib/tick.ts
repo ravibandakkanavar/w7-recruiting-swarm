@@ -5,6 +5,7 @@ import { db, logEvent } from "./db";
 import { applications, candidates, interviews, jobs, queueJobs, recruiters } from "./schema";
 import { generateDraft } from "./outreach";
 import { sendMail } from "./email";
+import { emailMode } from "./env";
 import { RateLimited } from "./llm";
 
 type Claimed = { id: string; org_id: string; kind: string; payload: { application_id: string }; attempts: number; max_attempts: number };
@@ -38,6 +39,7 @@ async function drain(max: number) {
 }
 
 async function reminders(now: Date) {
+  if (emailMode() === "manual") return 0; // Google Calendar still notifies attendees itself
   let sent = 0;
   for (const [hours, col, key] of [[24, interviews.reminder24hAt, "reminder24hAt"], [1, interviews.reminder1hAt, "reminder1hAt"]] as const) {
     const due = await db().select({ iv: interviews, cand: candidates, job: jobs, r: recruiters }).from(interviews)

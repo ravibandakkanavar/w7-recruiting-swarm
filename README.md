@@ -83,6 +83,7 @@ These inputs have no job descriptions under each role, which makes the claim eas
 | SendGrid | Brevo | SendGrid no longer has an ongoing free plan |
 | Claude drafts | Groq by default, Claude with `LLM_PROVIDER=anthropic` | Free |
 | Railway/Fly worker | Your Mac, polling | Free. Jobs wait while it is off |
+| Automatic sending only | Also works with no email provider: copy the approved email and send it yourself | No email account needed |
 | Replies by webhook | "Mark as replied" button | Inbound email needs a domain you own |
 
 ## Known limits

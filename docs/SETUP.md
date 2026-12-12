@@ -28,14 +28,16 @@ Check: `/jobs` asks you to sign in and choose an organization. Demo data belongs
 4. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then Settings → Connect Google Calendar.
 Check: book a slot with a second email address; both calendars show the event with a Meet link.
 
-## 5. Brevo (email)
+## 5. Brevo (email, optional)
+Without it the app uses no-email mode: approving shows the finished email with its private booking link for you to copy and send yourself. App reminders are off, and Google Calendar still sends its own invite. To try this mode locally set `EMAIL_MODE=manual`.
+
 1. brevo.com → SMTP & API → API key → `BREVO_API_KEY`.
 2. Senders → verify one address you own → `BREVO_SENDER_EMAIL`. A domain with SPF and DKIM gives much better delivery than a Gmail address.
 3. Once deployed: Transactional → Settings → Webhook → `https://<your-app>/api/webhooks/brevo`, authentication **token** = `BREVO_WEBHOOK_SECRET`, events: delivered, opened, unique opened, bounces, spam, blocked.
 Check: send to yourself, open it, and see Delivery update.
 
 ## 6. Vercel
-1. Import the repo, root directory `apps/web`.
-2. Add every variable from `.env` **except** `ALLOW_FAKES` and `AUTH_MODE`. Set `APP_URL` to the deployed URL.
+1. Import the repo. Settings → Build and Deployment → Root Directory: `apps/web` (with the default, every page is a 404).
+2. Add every variable that has a value in `.env` **except** `ALLOW_FAKES` and `AUTH_MODE`. `DATABASE_URL` must be the Supabase one, not 127.0.0.1. Set `APP_URL` to the deployed URL.
 3. On your Mac set `WEB_URL` to the deployed URL and keep the worker running.
 Check: the app refuses to run any stand-in on Vercel, so a missing key shows as an error rather than fake data.

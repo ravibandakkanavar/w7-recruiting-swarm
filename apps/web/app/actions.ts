@@ -6,7 +6,7 @@ import { z } from "zod";
 import { requireRecruiter } from "@/lib/auth";
 import { db, enqueue, logEvent } from "@/lib/db";
 import { applications, candidates, interviews, jobs, outreach, recruiters } from "@/lib/schema";
-import { approveAndSend, draftInput, generateDraft, markSent } from "@/lib/outreach";
+import { approveAndSend, draftInput, generateDraft, markSent, reissueLink } from "@/lib/outreach";
 import { reviewDraft } from "@/lib/llm";
 import { appContext, outreachContext } from "@/lib/queries";
 import { canDrag, STAGES, type Stage } from "@/lib/stages";
@@ -89,6 +89,7 @@ export async function saveDraft(outreachId: string, f: FormData): Promise<Result
   return { ok: true, message: "Saved" };
 }
 export async function sendOutreach(outreachId: string): Promise<Result> { return approveAndSend(await requireRecruiter(), Id.parse(outreachId)); }
+export async function newBookingLink(outreachId: string): Promise<Result> { return reissueLink(await requireRecruiter(), Id.parse(outreachId)); }
 export async function resolveUnknown(outreachId: string, wasSent: boolean): Promise<Result> {
   const me = await requireRecruiter(), ctx = await outreachContext(me.orgId, Id.parse(outreachId));
   if (!ctx || ctx.o.status !== "approved") return bad("Nothing to resolve");

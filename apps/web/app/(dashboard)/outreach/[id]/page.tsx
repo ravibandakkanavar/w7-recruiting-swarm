@@ -5,15 +5,16 @@ import { isUuid } from "@/lib/job";
 import { outreachContext } from "@/lib/queries";
 import { LINK } from "@/lib/draft-check";
 import { calendarReady } from "@/lib/gcal";
-import { markReplied, moveStage, regenerate, resolveUnknown, saveDraft, sendOutreach } from "@/app/actions";
-import { ActionButton, ActionForm, LocalTime } from "@/components/client";
+import { emailMode } from "@/lib/env";
+import { markReplied, moveStage, newBookingLink, regenerate, resolveUnknown, saveDraft, sendOutreach } from "@/app/actions";
+import { ActionButton, ActionForm, CopyAction, LocalTime } from "@/components/client";
 import { Alert, Badge, Card, Field, Fit, Input, Textarea, Title } from "@/components/ui";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const me = await requireRecruiter(), { id } = await params;
   const x = isUuid(id) ? await outreachContext(me.orgId, id) : null;
   if (!x) notFound();
-  const { o, app, cand, job, owner } = x, draft = o.status === "draft";
+  const { o, app, cand, job, owner } = x, draft = o.status === "draft", manual = emailMode() === "manual";
   return (
     <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
       <div>
@@ -32,9 +33,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               </ActionForm>
             ) : <><p className="font-medium">{o.subject}</p><p className="mt-3 whitespace-pre-wrap text-sm">{o.body.replace(LINK, "[private booking link]")}</p></>}
           </Card>
+          {manual && <CopyAction key="approve" show={draft} label="Approve and get the email" confirm="Approve the saved version? You will then copy it and send it yourself." action={sendOutreach.bind(null, o.id)} />}
+          {manual && <CopyAction key="relink" show={["sent", "replied"].includes(o.status) && app.stage === "contacted"} label="Make a new booking link" confirm="Replace the booking link? The previous one stops working." action={newBookingLink.bind(null, o.id)} />}
           <div className="flex flex-wrap items-start gap-2">
             {draft && <>
-              <ActionButton confirm={`Send the saved version to ${cand.email}? Unsaved edits are not included.`} action={sendOutreach.bind(null, o.id)}>Approve and send</ActionButton>
+              {!manual && <ActionButton confirm={`Send the saved version to ${cand.email}? Unsaved edits are not included.`} action={sendOutreach.bind(null, o.id)}>Approve and send</ActionButton>}
               <ActionButton variant="outline" confirm="Replace this draft with a new one?" action={regenerate.bind(null, o.id)}>Regenerate</ActionButton>
               <ActionButton variant="danger" action={moveStage.bind(null, app.id, "rejected")} redirectTo={`/jobs/${job.id}/pipeline`}>Reject candidate</ActionButton></>}
             {o.status === "approved" && o.lastError && <>

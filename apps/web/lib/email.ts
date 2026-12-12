@@ -1,7 +1,7 @@
 import "server-only";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { need, useFake } from "./env";
+import { emailMode, need } from "./env";
 
 export type Mail = { to: string; toName?: string | null; replyTo?: string; fromName: string; subject: string; text: string; idempotencyKey: string };
 /** definite: the provider refused it, so it was not sent. Otherwise the outcome is unknown (timeout / 5xx). */
@@ -13,7 +13,8 @@ export const toHtml = (t: string) =>
 export const localDir = (d: string) => path.resolve(process.env.LOCAL_DIR ?? path.join(process.cwd(), "../../.local"), d);
 
 export async function sendMail(m: Mail): Promise<string> {
-  if (useFake("BREVO_API_KEY", "BREVO_SENDER_EMAIL")) {
+  if (emailMode() === "manual") throw new SendError("No email provider is configured", true);
+  if (emailMode() === "fake") {
     const id = `fake-${m.idempotencyKey}`;
     await mkdir(localDir("outbox"), { recursive: true });
     await writeFile(path.join(localDir("outbox"), `${id}.json`), JSON.stringify(m, null, 1));

@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { Alert, Button } from "./ui";
 
-export type Result = { ok: boolean; message?: string };
+export type Result = { ok: boolean; message?: string; copy?: string };
 
 /** Re-fetch server data while the tab is visible, so cards move as agents finish. */
 export function LiveRefresh({ seconds = 4 }: { seconds?: number }) {
@@ -24,6 +24,19 @@ export function ActionButton({ action, children, confirm, variant, redirectTo }:
       }}>{pending ? "Working…" : children}</Button>
       {res?.message && <Alert tone={res.ok ? "good" : "bad"}>{res.message}</Alert>}
     </span>
+  );
+}
+/** Stays mounted while the page around it changes, so text shown only once is not lost on refresh. */
+export function CopyAction({ action, label, confirm, show }: { action: () => Promise<Result>; label: string; confirm: string; show: boolean }) {
+  const [pending, start] = useTransition(), [res, setRes] = useState<Result | null>(null), [copied, setCopied] = useState(false), router = useRouter();
+  if (!show && !res) return null;
+  return (
+    <div className="w-full space-y-2">
+      {show && <Button type="button" variant={res ? "outline" : "primary"} disabled={pending} onClick={() => { if (window.confirm(confirm)) start(async () => { setCopied(false); setRes(await action()); router.refresh(); }); }}>{pending ? "Working…" : label}</Button>}
+      {res?.message && <Alert tone={res.ok ? "good" : "bad"}>{res.message}</Alert>}
+      {res?.copy && <><textarea aria-label="Text to copy" readOnly rows={res.copy.includes("\n") ? 12 : 2} value={res.copy} className="w-full rounded-md border border-line bg-white px-3 py-2 text-sm" />
+        <Button type="button" onClick={async () => { await navigator.clipboard.writeText(res.copy!); setCopied(true); }}>{copied ? "Copied" : "Copy"}</Button><p className="text-xs text-muted">The booking link is private and shown only now.</p></>}
+    </div>
   );
 }
 export function ActionForm({ action, children, submit, className }: { action: (f: FormData) => Promise<Result>; children: ReactNode; submit: string; className?: string }) {

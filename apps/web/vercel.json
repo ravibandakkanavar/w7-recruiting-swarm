@@ -1,1 +1,1 @@
-{ "crons": [{ "path": "/api/internal/tick", "schedule": "0 6 * * *" }] }
+{ "regions": ["sin1"], "crons": [{ "path": "/api/internal/tick", "schedule": "0 6 * * *" }] }

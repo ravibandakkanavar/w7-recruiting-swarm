@@ -43,7 +43,8 @@ External services are replaced by labelled stand-ins until you add keys: see [do
 |---|---|
 | Web logic | `cd apps/web && npm test` |
 | Real-Postgres flows: double sends, slot races, reminders, webhooks | `TEST_DATABASE_URL=postgresql://postgres@127.0.0.1:54329/test npm run test:int` (create and migrate a `test` database first) |
-| Browser, real models | `npx playwright test` with web and worker running |
+| Browser, real models | `npx playwright test pipeline` with web and worker started with `SUPABASE_URL= GOOGLE_CLIENT_ID= LLM_PROVIDER=fake` |
+| Browser, live Clerk, Supabase Storage and Groq | `CLERK_LIVE=1 npx playwright test clerk` with web started with `AUTH_MODE=`; it creates and deletes its own test user |
 | Parser and scoring rules | `cd services/worker && .venv/bin/python -m pytest` |
 
 ## Results, and how far to trust them

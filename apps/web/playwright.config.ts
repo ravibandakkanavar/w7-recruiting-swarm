@@ -1,2 +1,2 @@
 import { defineConfig } from "@playwright/test";
-export default defineConfig({ testDir: "e2e", timeout: 180_000, workers: 1, use: { viewport: { width: 1760, height: 900 }, baseURL: process.env.BASE_URL ?? "http://127.0.0.1:3000", screenshot: "only-on-failure" } });
+export default defineConfig({ testDir: "e2e", timeout: 180_000, workers: 1, use: { viewport: { width: 1760, height: 900 }, baseURL: process.env.BASE_URL ?? "http://localhost:3000", screenshot: "only-on-failure" } });

@@ -7,8 +7,7 @@ import { requireRecruiter } from "@/lib/auth";
 import { db, enqueue, logEvent } from "@/lib/db";
 import { applications, candidates, interviews, jobs, outreach, recruiters } from "@/lib/schema";
 import { approveAndSend, draftInput, generateDraft, markSent } from "@/lib/outreach";
-import { checkDraft } from "@/lib/draft-check";
-import { facts } from "@/lib/llm";
+import { reviewDraft } from "@/lib/llm";
 import { appContext, outreachContext } from "@/lib/queries";
 import { canDrag, STAGES, type Stage } from "@/lib/stages";
 import { deleteEvent } from "@/lib/gcal";
@@ -84,7 +83,7 @@ export async function saveDraft(outreachId: string, f: FormData): Promise<Result
   const p = z.object({ subject: z.string().trim().min(3).max(150).refine((s) => !/[\r\n]/.test(s)), body: z.string().trim().min(20).max(5000) }).safeParse(Object.fromEntries(f));
   if (!ctx) return bad("Not found");
   if (!p.success) return bad("Subject (3+ characters) and body (20+ characters) are required");
-  const r = await db().update(outreach).set({ ...p.data, warnings: checkDraft(p.data.body, facts(draftInput(ctx))), updatedAt: new Date() }).where(and(eq(outreach.id, outreachId), eq(outreach.status, "draft"))).returning({ id: outreach.id });
+  const r = await db().update(outreach).set({ ...p.data, warnings: reviewDraft(p.data.body, draftInput(ctx)), updatedAt: new Date() }).where(and(eq(outreach.id, outreachId), eq(outreach.status, "draft"))).returning({ id: outreach.id });
   if (!r.length) return bad("This email is no longer a draft");
   await logEvent(db(), ctx.app.id, `recruiter:${me.id}`, "draft_edited");
   return { ok: true, message: "Saved" };

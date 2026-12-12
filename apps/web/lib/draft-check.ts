@@ -18,3 +18,18 @@ export function checkDraft(body: string, facts: string): string[] {
   if (/\[[^\]]{2,40}\]|\{\{(?!booking_link)/.test(body)) w.push("Contains an unfilled placeholder");
   return w;
 }
+
+type Exp = { title: string | null; company: string | null; summary: string };
+const has = (text: string, term: string) => new RegExp(`(?<![\\w+#])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w+#])`, "i").test(text);
+/** Skills tied to an employer (same sentence, or "where you ...") that no matching experience entry supports. */
+export function unsupportedPairings(body: string, skills: string[], experience: Exp[]): string[] {
+  const out = new Set<string>();
+  for (const s of body.replaceAll(LINK, "").split(/(?<=[.!?])\s+|\n+/)) {
+    const at = experience.filter((e) => e.company && has(s, e.company));
+    const entries = at.length ? at : /\bwhere you\b/i.test(s) ? experience : [];
+    if (!entries.length) continue;
+    for (const k of skills) if (has(s, k) && !entries.some((e) => has(e.summary, k))) out.add(`${k} (${at.map((e) => e.company).join(", ") || "a past role"})`);
+  }
+  return [...out];
+}
+export const pairingWarning = (p: string[]) => `The resume does not say these skills were used there: ${p.join("; ")}`;

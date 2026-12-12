@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { randomBytes } from "node:crypto";
 import { offerSlots, openSlots } from "@/lib/slots";
-import { checkDraft, LINK, normaliseDraft } from "@/lib/draft-check";
+import { checkDraft, LINK, normaliseDraft, unsupportedPairings } from "@/lib/draft-check";
 import { canDrag, STAGES } from "@/lib/stages";
 import * as c from "@/lib/crypto";
 import { fakesAllowed, useFake } from "@/lib/env";
@@ -48,6 +48,16 @@ describe("draft checks", () => {
     const w = checkDraft(`Pay is 200 at https://evil.test [Name] ${"word ".repeat(160)}`, "4").join(";");
     expect(w).toMatch(/Number/); expect(w).toMatch(/link/); expect(w).toMatch(/placeholder/); expect(w).toMatch(/words/);
   });
+});
+
+it("flags a skill tied to an employer only when the resume does not support it", () => {
+  const ex = [{ title: "Data Scientist", company: "Brightloom", summary: "Shipped a churn model in SQL" }, { title: "Engineer", company: "Oakline", summary: "" }];
+  const f = (b: string) => unsupportedPairings(b, ["SQL", "Airflow", "C++"], ex);
+  expect(f("At Brightloom, where you work with Airflow.")).toEqual(["Airflow (Brightloom)"]);
+  expect(f("Your SQL churn model at Brightloom stood out.")).toEqual([]);
+  expect(f("You used SQL at Oakline.")).toEqual(["SQL (Oakline)"]);
+  expect(f("You were a Data Scientist at Brightloom. Your Airflow and C++ skills fit.")).toEqual([]);
+  expect(f("A role where you used C++ daily.")).toEqual(["C++ (a past role)"]);
 });
 
 describe("stages", () => {

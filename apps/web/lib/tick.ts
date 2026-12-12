@@ -5,6 +5,7 @@ import { db, logEvent } from "./db";
 import { applications, candidates, interviews, jobs, queueJobs, recruiters } from "./schema";
 import { generateDraft } from "./outreach";
 import { sendMail } from "./email";
+import { RateLimited } from "./llm";
 
 type Claimed = { id: string; org_id: string; kind: string; payload: { application_id: string }; attempts: number; max_attempts: number };
 
@@ -21,6 +22,10 @@ async function drain(max: number) {
       if (j.kind === "web.draft_outreach") await generateDraft(j.org_id, j.payload.application_id, "outreach");
       await db().update(queueJobs).set({ status: "done", lastError: null, updatedAt: new Date() }).where(eq(queueJobs.id, Number(j.id)));
     } catch (e) {
+      if (e instanceof RateLimited) { // wait as asked, without using up an attempt, and stop this round
+        await db().update(queueJobs).set({ status: "queued", attempts: j.attempts - 1, lastError: e.message, runAfter: new Date(Date.now() + e.seconds * 1000), updatedAt: new Date() }).where(eq(queueJobs.id, Number(j.id)));
+        break;
+      }
       const msg = e instanceof Error ? e.message.slice(0, 200) : "failed", final = j.attempts >= j.max_attempts;
       await db().update(queueJobs).set({ status: final ? "failed" : "queued", lastError: msg, runAfter: new Date(Date.now() + 20_000 * 2 ** j.attempts), updatedAt: new Date() }).where(eq(queueJobs.id, Number(j.id)));
       if (final) {

@@ -63,7 +63,15 @@ All resumes are **synthetic**, written by the same author as the parser. They ar
 
 **Scoring**, 4 JDs × 24 candidates: NDCG@5 1.00 blended vs 0.94 cosine only; Spearman 0.73 vs 0.75. Labels follow a written rule that uses must-have skills, which the blended score also uses, so its NDCG advantage is partly circular. Human labels are needed for a real claim.
 
-**Outreach**: the judge (`apps/web/evals.mts`) is written but has not been run; it needs an LLM key.
+**Outreach**, 10 synthetic candidates, Groq `openai/gpt-oss-120b`. The main failure was claiming a skill was used at a named employer when the resume only lists the skill:
+
+| | Emails with an unsupported skill-at-employer claim (checked in code) |
+|---|---|
+| First prompt | 10 of 10 |
+| Stricter prompt | 6 of 10 |
+| Stricter prompt + code check with one retry | 1 of 10, and the recruiter is warned about it |
+
+These inputs have no job descriptions under each role, which makes the claim easy to get wrong. The same set was used to tune and to measure. The LLM judge gave the final set 4.4 personalisation, 5.0 accuracy and 4.8 tone out of 5, but it also gave 5.0 accuracy to the version with 6 bad emails, so do not rely on it alone.
 
 **Show-up rate**: "+40%" is the hypothesis this design targets, not a measured result. The app records attended/no-show and whether reminders were on, and `/metrics` compares them.
 
@@ -79,6 +87,7 @@ All resumes are **synthetic**, written by the same author as the parser. They ar
 
 ## Known limits
 
+- Groq's free tier allowed 8,000 tokens a minute when tested. Larger batches are drafted more slowly; rate-limited jobs wait and do not fail.
 - While the worker is off, drafts wait and reminders run only from Vercel's daily cron, so 1-hour reminders can be missed.
 - Open tracking is approximate: mail clients block or preload pixels.
 - Candidates cannot reschedule themselves; they reply to the email.

@@ -1,0 +1,114 @@
+{
+ "summary": {
+  "n": 10,
+  "personalisation": 4.4,
+  "accuracy": 5,
+  "tone": 4.8,
+  "with_invented_facts": 0,
+  "with_warnings": 1
+ },
+ "out": [
+  {
+   "file": "12_backend.json",
+   "warnings": [],
+   "personalisation": 5,
+   "accuracy": 5,
+   "tone": 5,
+   "invented_facts": [],
+   "subject": "Platform Engineer opportunity at Example Co",
+   "body": "Fatima,\n\nI noticed your background as a Platform Engineer and Backend Engineer, and your experience with Docker, FastAPI, and Go aligns well with our Platform Engineer role. We'd love to discuss how you could contribute to building software used by thousands of businesses.\n\nIf you're interested, please pick a time that works for you here: {{booking_link}}\n\nBest regards,\nSam"
+  },
+  {
+   "file": "13_frontend.json",
+   "warnings": [],
+   "personalisation": 4,
+   "accuracy": 5,
+   "tone": 5,
+   "invented_facts": [],
+   "subject": "Opportunity for a UI Engineer role at Example Co",
+   "body": "Noah,\n\nI’m reaching out because your experience as a UI Engineer and your hands‑on skills with CSS, Figma, and Node.js align well with a UI Engineer opening on a product team that serves thousands of businesses. I think you could make an immediate impact.\n\nIf you’re interested in learning more, please pick a convenient time here: {{booking_link}}\n\nBest regards,\nSam"
+  },
+  {
+   "file": "14_data.json",
+   "warnings": [],
+   "personalisation": 4,
+   "accuracy": 5,
+   "tone": 4,
+   "invented_facts": [],
+   "subject": "Data Scientist role at Example Co",
+   "body": "Yuki,\n\nI’m reaching out because your background in data science and your skill set—including Airflow, Apache Spark, NLP, Python, and SQL—aligns well with a Data Scientist position on our product team. With over two years of experience, you could contribute to software used by thousands of businesses.\n\nIf you’re interested, you can pick a convenient time for a brief chat here: {{booking_link}}\n\nBest regards,\nSam"
+  },
+  {
+   "file": "15_sales.json",
+   "warnings": [],
+   "personalisation": 4,
+   "accuracy": 5,
+   "tone": 5,
+   "invented_facts": [],
+   "subject": "Customer Success Manager role at Example Co",
+   "body": "Elena,\n\nI noticed your recent experience as a Customer Success Manager and your strong background with CRM, Excel and forecasting. Those skills align directly with what we need for our product team that serves thousands of businesses.\n\nIf you’re interested in learning more, please pick a convenient time here: {{booking_link}}\n\nBest,\nSam"
+  },
+  {
+   "file": "16_backend.json",
+   "warnings": [],
+   "personalisation": 4,
+   "accuracy": 5,
+   "tone": 5,
+   "invented_facts": [],
+   "subject": "Platform Engineer opportunity at Example Co",
+   "body": "Samuel,\n\nI noticed your strong background as a Platform Engineer and your hands‑on experience with AWS, Go, and Kafka. Your work across Harbor Health, Tidewater Logistics, and Northwind Labs aligns well with the challenges our product team tackles for thousands of businesses.\n\nIf you’re open to a conversation, you can pick a convenient time here: {{booking_link}}.\n\nBest regards,\nSam"
+  },
+  {
+   "file": "17_frontend.json",
+   "warnings": [],
+   "personalisation": 5,
+   "accuracy": 5,
+   "tone": 5,
+   "invented_facts": [],
+   "subject": "Senior Frontend Developer opportunity at Example Co",
+   "body": "Clara, I noticed your experience as a Senior Frontend Developer and your work with Figma, Next.js and Playwright. Our team is building software used by thousands of businesses and could benefit from your skill set. Would you be open to a brief chat? You can pick a time that works for you here: {{booking_link}}. Regards, Sam"
+  },
+  {
+   "file": "18_data.json",
+   "warnings": [],
+   "personalisation": 5,
+   "accuracy": 5,
+   "tone": 5,
+   "invented_facts": [],
+   "subject": "Data Scientist role at Example Co",
+   "body": "Rohan,\n\nI noticed your experience with Apache Spark, NLP, and Python, which aligns directly with our Data Scientist opening. We’re building software that serves thousands of businesses and need someone with your skill set.\n\nIf you’re interested in learning more, please pick a time that works for you: {{booking_link}}.\n\nBest regards,\nSam"
+  },
+  {
+   "file": "19_sales.json",
+   "warnings": [
+    "The resume does not say these skills were used there: CRM (Fernway Systems, Northwind Labs); Excel (Fernway Systems, Northwind Labs); Forecasting (Fernway Systems, Northwind Labs)"
+   ],
+   "personalisation": 4,
+   "accuracy": 5,
+   "tone": 4,
+   "invented_facts": [],
+   "subject": "Customer Success Manager opportunity at Example Co",
+   "body": "Nadia,\n\nI noticed your experience as a Customer Success Manager at Fernway Systems and Northwind Labs, where you regularly used CRM tools, Excel, and forecasting to drive client success. Your background aligns well with our need for a CSM to support a product used by thousands of businesses.\n\nIf you’re open to a quick chat, please pick a time that works for you: {{booking_link}}.\n\nBest regards,\nSam"
+  },
+  {
+   "file": "20_backend.json",
+   "warnings": [],
+   "personalisation": 5,
+   "accuracy": 5,
+   "tone": 5,
+   "invented_facts": [],
+   "subject": "Opportunity for a Platform Engineer role at Example Co",
+   "body": "Victor,\n\nI noticed your recent work as a Platform Engineer and your solid experience with AWS, Docker, and Kafka. With nearly four years building backend systems, you’d be a great fit for our Platform Engineer position, where you’d help shape software used by thousands of businesses.\n\nIf you’re interested in learning more, please pick a convenient time here: {{booking_link}}\n\nBest regards,\nSam"
+  },
+  {
+   "file": "21_frontend.json",
+   "warnings": [],
+   "personalisation": 4,
+   "accuracy": 5,
+   "tone": 5,
+   "invented_facts": [],
+   "subject": "Senior Frontend Developer role at Example Co",
+   "body": "Aisling,\n\nI noticed your experience as a Senior Frontend Developer and your work with CSS, Next.js and Playwright. Our team is building software used by thousands of businesses, and your skill set aligns well with the challenges we’re tackling.\n\nIf you’re open to a quick chat, you can pick a time that works for you here: {{booking_link}}.\n\nBest regards,\nSam"
+  }
+ ]
+}

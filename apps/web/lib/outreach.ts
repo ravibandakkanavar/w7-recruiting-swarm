@@ -3,8 +3,8 @@ import { and, eq, inArray } from "drizzle-orm";
 import { db, logEvent } from "./db";
 import { applications, interviews, outreach, type Recruiter } from "./schema";
 import { appContext, outreachContext } from "./queries";
-import { draftEmail, facts, type DraftInput } from "./llm";
-import { checkDraft, LINK, normaliseDraft } from "./draft-check";
+import { draftEmail, reviewDraft, type DraftInput } from "./llm";
+import { LINK, normaliseDraft } from "./draft-check";
 import { newToken, sha256 } from "./crypto";
 import { SendError, sendMail } from "./email";
 import { appUrl } from "./env";
@@ -24,7 +24,7 @@ export function draftInput({ cand, job, owner }: Ctx): DraftInput {
 export async function generateDraft(orgId: string, applicationId: string, actor: string) {
   const ctx = await appContext(orgId, applicationId);
   if (!ctx || !DRAFTABLE.includes(ctx.app.stage as never)) return;
-  const input = draftInput(ctx), d = await draftEmail(input), body = normaliseDraft(d.body), warnings = checkDraft(body, facts(input));
+  const input = draftInput(ctx), d = await draftEmail(input), body = normaliseDraft(d.body), warnings = reviewDraft(body, input);
   await db().transaction(async (tx) => {
     // the LLM call took seconds: re-check that a human has not moved the card meanwhile
     const [live] = await tx.select({ stage: applications.stage }).from(applications).where(eq(applications.id, applicationId)).for("update");

@@ -111,6 +111,16 @@ it("drafts a queued job, once, and not for a rejected candidate", async () => {
   expect((await db().select().from(t.outreach).where(eq(t.outreach.applicationId, a.id))).length).toBe(1);
   expect(await stageOf(a.id)).toBe("draft_ready"); expect(await stageOf(b.id)).toBe("rejected");
 });
+it("a rate limit delays a draft without using up an attempt", async () => {
+  const a = await app("scored");
+  await db().insert(t.queueJobs).values({ orgId: r.orgId, kind: "web.draft_outreach", payload: { application_id: a.id } });
+  process.env.LLM_PROVIDER = "groq"; process.env.GROQ_API_KEY = "k";
+  vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 429, headers: { "retry-after": "40" } })));
+  await tick(); process.env.LLM_PROVIDER = "fake"; delete process.env.GROQ_API_KEY;
+  const [q] = await db().select().from(t.queueJobs);
+  expect(q.status).toBe("queued"); expect(q.attempts).toBe(0); expect(+q.runAfter - Date.now()).toBeGreaterThan(30_000);
+  expect(await stageOf(a.id)).toBe("scored");
+});
 it("webhook: needs the secret, ignores duplicates, tracks opens and bounces", async () => {
   const { a, o } = await draft(), id = `<${randomUUID()}>`;
   await db().update(t.outreach).set({ status: "sent", providerMsgId: id }).where(eq(t.outreach.id, o.id));
